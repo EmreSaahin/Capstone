@@ -1,0 +1,11 @@
+{
+  "model": "resnet50",
+  "seed": 42,
+  "epochs": 200,
+  "final_clean_test_acc": 0.9474,
+  "peak_logged_test_acc": 0.9479,
+  "total_minutes": 139.79,
+  "gpus": 2,
+  "device": "Tesla T4",
+  "split_cal_sha256": "d6447bd2df556012"
+}

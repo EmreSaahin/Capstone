@@ -1,0 +1,95 @@
+project:
+  name: "Calibration Inversion & TG-SAC (L01)"
+  student: "Emre Sahin (2211051044)"
+
+paths:
+  data_raw: "data/raw"
+  splits_dir: "data/splits"
+  checkpoints_dir: "checkpoints"
+  cache_dir: "cache"
+  results_dir: "results"
+
+data:
+  split_seed: 42
+  num_classes: 10
+  num_train: 45000
+  num_cal: 5000
+  num_cal_t: 2500
+  num_cal_beta: 2500
+  cifar10_mean: [0.4914, 0.4822, 0.4465]
+  cifar10_std: [0.2470, 0.2435, 0.2616]
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  cifar10c_url: "https://zenodo.org/records/2535967/files/CIFAR-10-C.tar?download=1"
+
+corruptions:
+  categories:
+    noise:
+      - gaussian_noise
+      - shot_noise
+      - impulse_noise
+    blur:
+      - defocus_blur
+      - glass_blur
+      - motion_blur
+      - zoom_blur
+    weather:
+      - snow
+      - frost
+      - fog
+      - brightness
+    digital:
+      - contrast
+      - elastic_transform
+      - pixelate
+      - jpeg_compression
+  pilot_subset:
+    - gaussian_noise
+    - motion_blur
+    - fog
+    - contrast
+    - jpeg_compression
+  severities: [1, 2, 3, 4, 5]
+
+models:
+  resnet50:
+    input_size: 32
+    pretrained: false
+    normalization: "cifar10"
+    optimizer: "sgd"
+    lr: 0.1
+    momentum: 0.9
+    weight_decay: 0.0005
+    epochs: 200
+    batch_size: 128
+  wrn28_10:
+    input_size: 32
+    pretrained: false
+    normalization: "cifar10"
+    optimizer: "sgd"
+    lr: 0.1
+    momentum: 0.9
+    weight_decay: 0.0005
+    epochs: 200
+    batch_size: 128
+  vit_small:
+    timm_name: "vit_small_patch16_224"
+    input_size: 224
+    pretrained: true
+    normalization: "imagenet"
+    optimizer: "adamw"
+    lr: 0.0001
+    weight_decay: 0.05
+    epochs: 30
+    batch_size: 64
+
+evaluation:
+  ece_bins: 15
+  bootstrap_samples: 1000
+  bootstrap_seed: 12345
+  ci_level: 0.95
+
+tg_sac:
+  ref_batch_size: 64
+  lambda_drift: 1.0
+  beta_grid: [0.0, 0.1, 0.5, 1.0]

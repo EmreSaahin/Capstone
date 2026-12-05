@@ -1,0 +1,21 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large raw datasets & pre-cached binary tensors (reproducible via scripts/)
+data/raw/
+cache/
+
+# Large model weight binaries (keep summary.json and train_log.csv tracked!)
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+
+# Temporary logs
+*.log
