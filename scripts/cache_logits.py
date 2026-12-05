@@ -1,11 +1,3 @@
-"""Single-pass forward inference to cache logits and penultimate features to disk.
-
-Caches:
-- cal_5k.npz (with cal_t_mask and cal_beta_mask for 2.5k / 2.5k dual-reg split)
-- clean_test.npz (10,000 clean CIFAR-10 test images)
-- cifar10c/<corruption>_s<severity>.npz (10,000 images per subset)
-"""
-
 from __future__ import annotations
 
 import argparse

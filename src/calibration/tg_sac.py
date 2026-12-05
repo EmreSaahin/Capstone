@@ -1,19 +1,3 @@
-"""Threshold-Gated Shift-Adaptive Calibration (TG-SAC) & Leave-One-Category-Out (LOCO).
-
-Implements Section 6 of the approved proposal:
-- Step 1: Penultimate multi-scale RBF MMD + logit-norm drift D_z,
-          z-score normalized using disjoint clean reference batches (N_batch = 64)
-          against an independent clean reference pool (avoiding self-comparison bias).
-          Includes low-overhead streaming fallbacks (EMA centroid & MSP/entropy drift).
-- Step 2: Subset-level univariate logistic regression P(I=1 | S) = 1 / (1 + exp(-(a + b*S)))
-          with positive slope constraint (b > 0), yielding:
-            tau_inv = -a / b,  sigma = 1 / b,
-            alpha(S) = 1 - P(I=1 | S) = 1 / (1 + exp((S - tau_inv) / sigma)),
-            T_eff = alpha(S) * T_ID + (1 - alpha(S)) * 1.0.
-          Strict Leave-One-Category-Out (LOCO) validation across the 4 corruption families.
-- Step 3: Dual-regularized validation fitting L_cal = NLL + beta * BS on clean 2.5k/2.5k split.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -28,7 +12,6 @@ from src.evaluation.metrics import compute_brier, compute_ece, compute_nll, soft
 
 
 def _rbf_mmd2(x: np.ndarray, y: np.ndarray, sigmas: np.ndarray) -> float:
-    """Multi-scale unbiased-style RBF MMD^2 between feature matrices x (N, D) and y (M, D)."""
     d_xx = cdist(x, x, metric="sqeuclidean")
     d_yy = cdist(y, y, metric="sqeuclidean")
     d_xy = cdist(x, y, metric="sqeuclidean")
@@ -66,7 +49,6 @@ class ShiftDetectorStats:
 
 
 class ShiftDetector:
-    """Computes normalized shift score S = MMD_norm + lambda * D_z and low-overhead fallbacks."""
 
     def __init__(self, ref_batch_size: int = 64, lambda_drift: float = 1.0, max_pool: int = 1000, seed: int = 42) -> None:
         self.ref_batch_size = ref_batch_size
@@ -76,9 +58,6 @@ class ShiftDetector:
         self.stats: Optional[ShiftDetectorStats] = None
 
     def fit(self, clean_feats: np.ndarray, clean_logits: np.ndarray) -> "ShiftDetector":
-        """Estimate in-distribution normalization statistics using disjoint clean reference
-        batches and an independent clean reference pool (zero self-comparison bias).
-        """
         rng = np.random.default_rng(self.seed)
         n = len(clean_feats)
         perm = rng.permutation(n)
@@ -132,7 +111,6 @@ class ShiftDetector:
         return self
 
     def score_subset(self, test_feats: np.ndarray, test_logits: np.ndarray, subsample_mmd: int = 1000) -> Dict[str, float]:
-        """Compute subset-level shift score S and low-overhead fallback metrics."""
         assert self.stats is not None, "ShiftDetector must be fitted before scoring."
         st = self.stats
 
@@ -172,12 +150,6 @@ class ShiftDetector:
 
 @dataclass
 class InversionGate:
-    """Univariate logistic gate with positive slope constraint (b > 0):
-        P(Inversion = 1 | S) = 1 / (1 + exp(-(a + b * S)))
-        tau_inv = -a / b,   sigma = 1 / b
-        alpha(S) = 1 - P(Inversion = 1 | S) = 1 / (1 + exp((S - tau_inv) / sigma))
-        T_eff = alpha(S) * T_ID + (1 - alpha(S)) * 1.0
-    """
 
     a: float = 0.0
     b: float = 1.0
@@ -191,15 +163,15 @@ class InversionGate:
 
         if np.all(y == 0):
             self.b = 1.0
-            self.tau_inv = float(np.max(s) + 5.0)
+            self.tau_inv = float("inf")
             self.sigma = 1.0
-            self.a = -self.b * self.tau_inv
+            self.a = float("-inf")
             return self
         if np.all(y == 1):
             self.b = 1.0
-            self.tau_inv = float(np.min(s) - 5.0)
+            self.tau_inv = float("-inf")
             self.sigma = 1.0
-            self.a = -self.b * self.tau_inv
+            self.a = float("inf")
             return self
 
         def nll(params: np.ndarray) -> float:
@@ -226,6 +198,10 @@ class InversionGate:
         return self
 
     def alpha(self, s: float) -> float:
+        if np.isposinf(self.tau_inv):
+            return 1.0
+        if np.isneginf(self.tau_inv):
+            return 0.0
         z = np.clip((float(s) - self.tau_inv) / self.sigma, -40.0, 40.0)
         return float(1.0 / (1.0 + np.exp(z)))
 
@@ -243,7 +219,6 @@ def select_dual_regularized_temperature(
     beta_grid: List[float],
     n_bins: int = 15,
 ) -> Dict[str, object]:
-    """Step 3: Fit T_beta on clean cal_t (2,500) and select beta strictly on clean cal_beta (2,500)."""
     records = []
     best_record = None
     for beta in beta_grid:

@@ -54,33 +54,33 @@
   },
   "loco_gate_params": {
     "blur": {
-      "a": -131.44889965852929,
+      "a": "-inf",
       "b": 1.0,
-      "tau_inv": 131.44889965852929,
+      "tau_inv": "inf",
       "sigma": 1.0,
       "train_subsets": 55,
       "train_inversions": 0
     },
     "digital": {
-      "a": -131.44889965852929,
+      "a": "-inf",
       "b": 1.0,
-      "tau_inv": 131.44889965852929,
+      "tau_inv": "inf",
       "sigma": 1.0,
       "train_subsets": 55,
       "train_inversions": 0
     },
     "noise": {
-      "a": -89.1406577190316,
+      "a": "-inf",
       "b": 1.0,
-      "tau_inv": 89.1406577190316,
+      "tau_inv": "inf",
       "sigma": 1.0,
       "train_subsets": 60,
       "train_inversions": 0
     },
     "weather": {
-      "a": -131.44889965852929,
+      "a": "-inf",
       "b": 1.0,
-      "tau_inv": 131.44889965852929,
+      "tau_inv": "inf",
       "sigma": 1.0,
       "train_subsets": 55,
       "train_inversions": 0

@@ -1,5 +1,3 @@
-"""Plot training loss and train/test accuracy curves from train_log.csv."""
-
 from __future__ import annotations
 
 import argparse

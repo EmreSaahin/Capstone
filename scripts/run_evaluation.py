@@ -1,8 +1,3 @@
-"""Run full post-hoc calibration evaluation, bootstrap CIs, shift correlation, and LOCO TG-SAC.
-
-Operates purely on CPU over pre-cached logits & penultimate features (.npz).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -214,9 +209,9 @@ def main() -> None:
 
         gate = InversionGate().fit(s_train, y_train)
         loco_gate_params[held_out_cat] = {
-            "a": gate.a,
+            "a": "inf" if np.isposinf(gate.a) else ("-inf" if np.isneginf(gate.a) else gate.a),
             "b": gate.b,
-            "tau_inv": gate.tau_inv,
+            "tau_inv": "inf" if np.isposinf(gate.tau_inv) else ("-inf" if np.isneginf(gate.tau_inv) else gate.tau_inv),
             "sigma": gate.sigma,
             "train_subsets": len(train_items),
             "train_inversions": int(np.sum(y_train)),

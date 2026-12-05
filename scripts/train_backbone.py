@@ -1,11 +1,3 @@
-"""Train CIFAR-10 backbones strictly on the 45,000-image training split.
-
-Strictly follows Table 2 of the approved proposal:
-- resnet50:  32x32, scratch, SGD (mom=0.9, wd=5e-4, Cosine LR=0.1), 200 epochs, batch 128
-- wrn28_10:  32x32, scratch, SGD (mom=0.9, wd=5e-4, Cosine LR=0.1), 200 epochs, batch 128
-- vit_small: 224x224, ImageNet-1k pretrained, AdamW (wd=0.05, Cosine LR=1e-4), 30 epochs, batch 64
-"""
-
 from __future__ import annotations
 
 import argparse

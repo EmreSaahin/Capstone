@@ -1,5 +1,3 @@
-"""Generate publication-quality figures for progress reports and thesis chapters."""
-
 from __future__ import annotations
 
 import argparse
@@ -22,7 +20,14 @@ from src.evaluation.metrics import compute_ece, softmax_np
 from src.utils.repro import load_config
 
 
-sns.set_theme(style="whitegrid", context="paper", font_scale=1.15)
+sns.set_theme(style="whitegrid", context="paper", font_scale=1.35)
+plt.rcParams.update({
+    "axes.titlesize": 13,
+    "axes.labelsize": 12.5,
+    "xtick.labelsize": 11.5,
+    "ytick.labelsize": 11.5,
+    "legend.fontsize": 10.5,
+})
 
 
 def plot_inversion_heatmaps(df: pd.DataFrame, run_id: str, out_dir: Path, method: str = "ts") -> None:
@@ -49,28 +54,30 @@ def plot_inversion_heatmaps(df: pd.DataFrame, run_id: str, out_dir: Path, method
                 annot[i, j] = f"{val:+.3f}{star}"
 
         vmax = max(abs(float(piv_val.values.min())), abs(float(piv_val.values.max())), 0.02)
-        fig, ax = plt.subplots(figsize=(8.2, max(4.2, 0.42 * len(order) + 1.5)))
+        fig, ax = plt.subplots(figsize=(8.6, max(5.2, 0.46 * len(order) + 1.6)))
         sns.heatmap(
             piv_val,
             annot=annot,
             fmt="",
+            annot_kws={"size": 11, "weight": "semibold"},
             cmap="RdBu_r",
             center=0.0,
             vmin=-vmax,
             vmax=vmax,
-            linewidths=0.5,
+            linewidths=0.6,
             cbar_kws={"label": f"{title_lbl}  (Red = Inversion > 0)"},
             ax=ax,
         )
         ax.set_title(
             f"{run_id} — {method.upper()} Calibration Shift Map ({title_lbl})\n"
-            "* denotes statistically confirmed inversion (95% paired bootstrap CI_lower > 0)",
-            fontsize=11,
+            "* denotes confirmed inversion (95% paired bootstrap CI_lower > 0)",
+            fontsize=12.5,
             fontweight="bold",
             pad=10,
         )
-        ax.set_xlabel("Corruption Severity Level")
-        ax.set_ylabel("CIFAR-10-C Corruption")
+        ax.set_xlabel("Corruption Severity Level", fontsize=12.5, fontweight="bold")
+        ax.set_ylabel("CIFAR-10-C Corruption", fontsize=12.5, fontweight="bold")
+        ax.tick_params(axis="both", labelsize=11.5)
         plt.tight_layout()
         fig.savefig(out_dir / fname, dpi=300)
         plt.close(fig)
@@ -114,38 +121,38 @@ def plot_shift_vs_delta_ece(df: pd.DataFrame, meta: dict, run_id: str, out_dir: 
     if sub.empty:
         return
 
-    fig, ax = plt.subplots(figsize=(7.5, 5.0))
+    fig, ax = plt.subplots(figsize=(7.6, 5.4))
     palette = {"noise": "#D62728", "blur": "#1F77B4", "weather": "#2CA02C", "digital": "#FF7F0E"}
 
     for cat, grp in sub.groupby("category"):
         ax.scatter(
             grp["shift_score_S"],
             grp["delta_ece"],
-            s=30 + 18 * grp["severity"],
-            alpha=0.82,
+            s=45 + 22 * grp["severity"],
+            alpha=0.85,
             color=palette.get(cat, "#555555"),
             edgecolor="black",
-            linewidth=0.5,
+            linewidth=0.6,
             label=cat.capitalize(),
         )
 
-    ax.axhline(0.0, color="black", linestyle="--", linewidth=1.2, label="Inversion Threshold (ΔECE = 0)")
+    ax.axhline(0.0, color="black", linestyle="--", linewidth=1.4, label="Inversion Threshold (ΔECE = 0)")
     rho_info = meta["spearman_correlations_with_ts_delta_ece"]["shift_score_S"]
     ax.set_title(
-        f"{run_id}: Shift Score S vs. TS ΔECE (Spearman ρ = {rho_info['spearman_rho']:+.3f}, p = {rho_info['p_value']:.2e})",
-        fontsize=11,
+        f"{run_id}: Shift Score S vs. TS ΔECE\nSpearman ρ = {rho_info['spearman_rho']:+.3f} (p = {rho_info['p_value']:.2e})",
+        fontsize=13,
         fontweight="bold",
     )
-    ax.set_xlabel("Normalized Shift Detector Score S = MMD_norm + λ·D_z")
-    ax.set_ylabel("TS ΔECE = ECE(TS) − ECE(Raw)")
-    ax.legend(title="Corruption Category", frameon=True)
+    ax.set_xlabel("Normalized Shift Detector Score S = MMD_norm + λ·D_z", fontsize=12.5, fontweight="bold")
+    ax.set_ylabel("TS ΔECE = ECE(TS) − ECE(Raw)", fontsize=12.5, fontweight="bold")
+    ax.tick_params(axis="both", labelsize=11.5)
+    ax.legend(title="Corruption Category", title_fontsize=11.5, fontsize=11, frameon=True)
     plt.tight_layout()
     fig.savefig(out_dir / f"{run_id}_shift_vs_delta_ece.png", dpi=300)
     plt.close(fig)
 
 
 def plot_reliability_comparison(df: pd.DataFrame, run_id: str, cache_dir: Path, out_dir: Path) -> None:
-    """Plot Reliability Diagrams on Clean Test vs. Severe Shift (worst inversion if any, else worst raw ECE)."""
     sub_ts = df[(df["method"] == "ts") & (df["severity"] == 5)]
     if sub_ts.empty:
         return

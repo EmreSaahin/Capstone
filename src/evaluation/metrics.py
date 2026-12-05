@@ -1,5 +1,3 @@
-"""Calibration, scoring, discrimination metrics, and paired image-level bootstrap CI."""
-
 from __future__ import annotations
 
 from typing import Any, Dict, Tuple
@@ -112,12 +110,6 @@ def paired_bootstrap_delta(
     ci_level: float = 0.95,
     seed: int = 12345,
 ) -> Dict[str, Any]:
-    """Paired image-level bootstrap over N test instances for ΔECE and ΔBrier.
-
-    Uses identical resampled test image indices for calibrated and raw models,
-    accounting for paired dependence. Declares confirmed inversion strictly iff
-    CI_lower(ΔECE) > 0.
-    """
     n, k = probs_raw.shape
     bin_edges = np.linspace(0.0, 1.0, n_bins + 1)
 

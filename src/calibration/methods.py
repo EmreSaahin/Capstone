@@ -1,5 +1,3 @@
-"""Post-hoc calibration baselines: TS, ETS (Zhang et al., 2020), Isotonic, and Oracle TS."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -14,9 +12,6 @@ from src.evaluation.metrics import compute_brier, compute_nll, softmax_np
 
 @dataclass
 class TemperatureScaler:
-    """Single-parameter Temperature Scaling with optional Brier regularization:
-    L_cal = NLL + beta * BS
-    """
 
     temperature: float = 1.0
     beta: float = 0.0
@@ -47,10 +42,6 @@ class TemperatureScaler:
 
 @dataclass
 class EnsembleTemperatureScaler:
-    """Ensemble Temperature Scaling (ETS) from Zhang et al. (2020, Mix-n-Match, ICML 2020):
-    p_ETS(z) = w1 * softmax(z / T) + w2 * softmax(z) + w3 * (1 / K)
-    subject to w1, w2, w3 >= 0 and w1 + w2 + w3 = 1.
-    """
 
     temperature: float = 1.0
     weights: Tuple[float, float, float] = (1.0, 0.0, 0.0)
@@ -90,7 +81,6 @@ class EnsembleTemperatureScaler:
 
 
 class MulticlassIsotonicCalibrator:
-    """One-vs-rest multi-class Isotonic Regression (Zadrozny & Elkan, 2002)."""
 
     def __init__(self) -> None:
         self.calibrators: List[IsotonicRegression] = []
@@ -121,6 +111,5 @@ class MulticlassIsotonicCalibrator:
 
 
 def fit_oracle_ts(logits_target: np.ndarray, labels_target: np.ndarray) -> Tuple[float, np.ndarray]:
-    """Upper-bound Oracle TS tuned directly on target subset."""
     ts = TemperatureScaler(beta=0.0).fit(logits_target, labels_target)
     return ts.temperature, ts.predict_proba(logits_target)

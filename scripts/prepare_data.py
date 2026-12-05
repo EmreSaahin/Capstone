@@ -1,5 +1,3 @@
-"""Download CIFAR-10 and CIFAR-10-C and generate verified 45k/5k (2.5k+2.5k) splits."""
-
 from __future__ import annotations
 
 import argparse

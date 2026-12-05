@@ -1,5 +1,3 @@
-"""Generate a publication-grade visual showcase of CIFAR-10-C corruptions across severities 1-5."""
-
 from __future__ import annotations
 
 import sys

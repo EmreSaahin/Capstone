@@ -1,5 +1,3 @@
-"""Deterministic CIFAR-10 (45k/5k hold-out) splitting and CIFAR-10-C loaders."""
-
 from __future__ import annotations
 
 import json
@@ -55,12 +53,6 @@ def build_transforms(
 
 
 def create_or_load_splits(cfg: Dict[str, Any], force: bool = False) -> Dict[str, Any]:
-    """Create strict, zero-leakage stratified splits before any training:
-    - 45,000 train images (backbone weights only)
-    - 5,000 hold-out calibration images, further split into:
-        - 2,500 cal_t (temperature fitting)
-        - 2,500 cal_beta (beta regularization selection)
-    """
     splits_dir = PROJECT_ROOT / cfg["paths"]["splits_dir"]
     splits_dir.mkdir(parents=True, exist_ok=True)
     seed = int(cfg["data"]["split_seed"])
@@ -133,7 +125,6 @@ def get_cifar10_datasets(
     input_size: int = 32,
     normalization: str = "cifar10",
 ) -> Tuple[Dataset, Dataset, Dataset]:
-    """Return (train_45k, cal_5k, test_10k) datasets with clean separation."""
     splits = create_or_load_splits(cfg, force=False)
     data_root = PROJECT_ROOT / cfg["paths"]["data_raw"]
 
@@ -150,7 +141,6 @@ def get_cifar10_datasets(
 
 
 class CIFAR10CDataset(Dataset):
-    """Dataset for a single (corruption, severity) slice of CIFAR-10-C (10,000 images)."""
 
     def __init__(
         self,

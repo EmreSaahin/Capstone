@@ -1,11 +1,3 @@
-"""Model backbones with unified (logits, penultimate_features) extraction.
-
-Supports:
-- resnet50: CIFAR-10 adapted ResNet-50 (3x3 stride-1 stem, no maxpool, 32x32 input)
-- wrn28_10: WideResNet-28-10 (Zagoruyko & Komodakis, 2016, 32x32 input)
-- vit_small: timm vit_small_patch16_224 (ImageNet-1k pretrained, 224x224 input)
-"""
-
 from __future__ import annotations
 
 from typing import Tuple
@@ -18,7 +10,6 @@ from torchvision.models import resnet50
 
 
 class CIFARResNet50(nn.Module):
-    """Standard CIFAR-adapted ResNet-50 (3x3 conv1, identity maxpool)."""
 
     def __init__(self, num_classes: int = 10) -> None:
         super().__init__()
@@ -102,7 +93,6 @@ class _WRNBlockGroup(nn.Module):
 
 
 class WideResNet28_10(nn.Module):
-    """WideResNet-28-10 for 32x32 CIFAR images."""
 
     def __init__(self, num_classes: int = 10, depth: int = 28, widen_factor: int = 10, drop_rate: float = 0.0) -> None:
         super().__init__()
@@ -145,7 +135,6 @@ class WideResNet28_10(nn.Module):
 
 
 class TimmViTSmall(nn.Module):
-    """timm ViT-Small/16 (224x224) wrapper exposing penultimate features."""
 
     def __init__(self, num_classes: int = 10, pretrained: bool = True, model_name: str = "vit_small_patch16_224") -> None:
         super().__init__()
