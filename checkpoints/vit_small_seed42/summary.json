@@ -1,0 +1,13 @@
+{
+  "model": "vit_small",
+  "seed": 42,
+  "epochs": 30,
+  "final_clean_test_acc": 0.9788,
+  "peak_logged_test_acc": 0.9788,
+  "cal_5k_acc": 0.978,
+  "train_minutes": 79.95,
+  "cache_minutes": 17.2,
+  "cached_cifar10c_subsets": 75,
+  "device": "Tesla T4",
+  "split_cal_sha256": "d6447bd2df556012"
+}
