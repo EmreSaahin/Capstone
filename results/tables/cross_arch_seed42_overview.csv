@@ -1,0 +1,4 @@
+model,architecture,clean_acc_pct,s5_acc_pct,t_id,t_dual,best_beta,raw_shift_ece,ts_shift_ece,ets_shift_ece,tg_sac_dual_shift_ece,iso_shift_ece,oracle_shift_ece,ts_ece_inv_75,iso_nll_inv_75,iso_max_delta_nll,spearman_S,spearman_dz,spearman_ent
+resnet50,ResNet-50 (CNN),94.73,58.85,1.6528,1.6729,0.5,0.1725,0.1094,0.1051,0.1071,0.0881,0.0292,0,70,2.4646,-0.9858,-0.9867,-0.9963
+wrn28_10,WideResNet-28-10 (Wide CNN),95.88,60.59,1.3819,1.3934,1.0,0.1558,0.1119,0.108,0.1104,0.094,0.0281,0,75,1.6488,-0.9899,-0.995,-0.9958
+vit_small,ViT-Small/16 (Transformer),97.88,79.75,1.8098,1.9113,0.0,0.0797,0.0456,0.0425,0.04,0.0353,0.0173,0,68,0.4761,-0.984,-0.9913,-0.9966

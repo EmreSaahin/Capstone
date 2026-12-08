@@ -1,0 +1,13 @@
+{
+  "model": "wrn28_10",
+  "seed": 42,
+  "epochs": 200,
+  "final_clean_test_acc": 0.9588,
+  "peak_logged_test_acc": 0.9597,
+  "cal_5k_acc": 0.9586,
+  "train_minutes": 359.16,
+  "cache_minutes": 9.48,
+  "cached_cifar10c_subsets": 75,
+  "device": "Tesla T4",
+  "split_cal_sha256": "d6447bd2df556012"
+}
