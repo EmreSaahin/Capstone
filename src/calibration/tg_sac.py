@@ -211,6 +211,50 @@ class InversionGate:
         return float(t_eff), float(a_val)
 
 
+@dataclass
+class ShiftAdaptiveTemperatureGate:
+
+    w: float = 0.0
+    kappa: float = 1.0
+    t_min: float = 1.0
+    t_max: float = 10.0
+    l2_reg: float = 1e-4
+
+    def fit(self, shift_signals: np.ndarray, oracle_temperatures: np.ndarray, t_id: float) -> "ShiftAdaptiveTemperatureGate":
+        u = np.maximum(np.asarray(shift_signals, dtype=np.float64), 0.0)
+        t_orc = np.clip(np.asarray(oracle_temperatures, dtype=np.float64), self.t_min, self.t_max)
+        y_log = np.log(t_orc / float(t_id))
+
+        def objective(params: np.ndarray) -> float:
+            w_val = float(params[0])
+            k_val = float(np.exp(params[1]))
+            pred = w_val * np.log1p(k_val * u)
+            mse = float(np.mean((pred - y_log) ** 2))
+            reg = self.l2_reg * (w_val ** 2 + 0.01 * (params[1] ** 2))
+            return mse + reg
+
+        best_res = None
+        for init_w in [0.25, -0.25, 0.6]:
+            for init_log_k in [-2.0, 0.0, 2.0]:
+                res = minimize(
+                    objective,
+                    x0=np.array([init_w, init_log_k], dtype=np.float64),
+                    method="L-BFGS-B",
+                    bounds=[(-3.0, 3.0), (-6.0, 4.0)],
+                )
+                if best_res is None or res.fun < best_res.fun:
+                    best_res = res
+
+        self.w = float(best_res.x[0])
+        self.kappa = float(np.exp(best_res.x[1]))
+        return self
+
+    def effective_temperature(self, shift_signal: float, t_id: float) -> float:
+        u_pos = max(float(shift_signal), 0.0)
+        scale = float(np.exp(np.clip(self.w * np.log1p(self.kappa * u_pos), -4.0, 4.0)))
+        return float(np.clip(float(t_id) * scale, self.t_min, self.t_max))
+
+
 def select_dual_regularized_temperature(
     cal_t_logits: np.ndarray,
     cal_t_labels: np.ndarray,

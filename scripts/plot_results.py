@@ -85,17 +85,19 @@ def plot_inversion_heatmaps(df: pd.DataFrame, run_id: str, out_dir: Path, method
 
 def plot_severity_curves(df: pd.DataFrame, run_id: str, out_dir: Path) -> None:
     methods_to_plot = [
-        ("raw", "Raw Softmax (Uncalibrated)", "#333333", "--", "o"),
+        ("raw", "Raw Softmax", "#333333", "--", "o"),
         ("ts", "Temperature Scaling (TS)", "#D62728", "-", "s"),
         ("ets", "Ensemble TS (ETS)", "#FF7F0E", "-", "^"),
-        ("isotonic", "Isotonic Regression", "#9467BD", ":", "d"),
-        ("tg_sac_loco", "TG-SAC (LOCO - Ours)", "#1F77B4", "-", "P"),
+        ("isotonic", "Isotonic (Raw)", "#9467BD", ":", "d"),
+        ("isotonic_smooth", "Isotonic (Smoothed)", "#8C564B", ":", "v"),
+        ("tg_sac_v3_s_loco", "TG-SAC v3 (S — Ours)", "#1F77B4", "-", "P"),
+        ("tg_sac_v3_ent_loco", "TG-SAC v3 (Ent — Ours)", "#17BECF", "-", "X"),
         ("oracle_ts", "Oracle TS (Upper Bound)", "#2CA02C", "-.", "*"),
     ]
 
     agg = df.groupby(["method", "severity"])[["accuracy", "ece", "brier", "nll"]].mean().reset_index()
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6))
     for ax, col, ylabel in zip(axes, ["ece", "brier", "nll"], ["Expected Calibration Error (ECE ↓)", "Brier Score (↓)", "Negative Log-Likelihood (↓)"]):
         for m_key, label, color, ls, mk in methods_to_plot:
             sub = agg[agg["method"] == m_key].sort_values("severity")
@@ -109,8 +111,8 @@ def plot_severity_curves(df: pd.DataFrame, run_id: str, out_dir: Path) -> None:
         ax.grid(True, alpha=0.35)
 
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.05), frameon=True)
-    fig.suptitle(f"{run_id}: Calibration Degradation & TG-SAC Mitigation Across Shift Severities", y=1.12, fontsize=13, fontweight="bold")
+    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.07), frameon=True, fontsize=9.8)
+    fig.suptitle(f"{run_id}: Calibration Degradation & TG-SAC v3 (LOCO) Across Shift Severities", y=1.15, fontsize=13, fontweight="bold")
     plt.tight_layout()
     fig.savefig(out_dir / f"{run_id}_severity_curves.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -138,9 +140,13 @@ def plot_shift_vs_delta_ece(df: pd.DataFrame, meta: dict, run_id: str, out_dir: 
 
     ax.axhline(0.0, color="black", linestyle="--", linewidth=1.4, label="Inversion Threshold (ΔECE = 0)")
     rho_info = meta["spearman_correlations_with_ts_delta_ece"]["shift_score_S"]
+    if "cluster_ci_low" in rho_info:
+        ci_txt = f"95% Cluster CI: [{rho_info['cluster_ci_low']:+.3f}, {rho_info['cluster_ci_high']:+.3f}]"
+    else:
+        ci_txt = f"p = {rho_info['p_value']:.2e}"
     ax.set_title(
-        f"{run_id}: Shift Score S vs. TS ΔECE\nSpearman ρ = {rho_info['spearman_rho']:+.3f} (p = {rho_info['p_value']:.2e})",
-        fontsize=13,
+        f"{run_id}: Shift Score S vs. TS ΔECE\nSpearman ρ = {rho_info['spearman_rho']:+.3f} ({ci_txt})",
+        fontsize=12.5,
         fontweight="bold",
     )
     ax.set_xlabel("Normalized Shift Detector Score S = MMD_norm + λ·D_z", fontsize=12.5, fontweight="bold")
@@ -171,14 +177,21 @@ def plot_reliability_comparison(df: pd.DataFrame, run_id: str, cache_dir: Path, 
     t_id = float(target_row["t_applied"])
     orc_row = df[(df["method"] == "oracle_ts") & (df["corruption"] == target_corr) & (df["severity"] == 5)]
     t_orc = float(orc_row.iloc[0]["t_applied"]) if not orc_row.empty else 1.0
+    v3_row = df[(df["method"] == "tg_sac_v3_s_loco") & (df["corruption"] == target_corr) & (df["severity"] == 5)]
+    t_v3 = float(v3_row.iloc[0]["t_applied"]) if not v3_row.empty else t_id
 
     clean_npz = np.load(cache_dir / "clean_test.npz")
     shift_npz = np.load(cache_dir / "cifar10c" / f"{target_corr}_s5.npz")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8))
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.9))
     panels = [
         (axes[0], clean_npz, "In-Distribution (Clean Test)", [("Raw", 1.0, "#333333"), ("TS", t_id, "#D62728")]),
-        (axes[1], shift_npz, f"Severe Shift ({target_corr}, Severity 5)", [("Raw", 1.0, "#333333"), ("TS", t_id, "#D62728"), ("Oracle TS", t_orc, "#2CA02C")]),
+        (
+            axes[1],
+            shift_npz,
+            f"Severe Shift ({target_corr}, Severity 5)",
+            [("Raw", 1.0, "#333333"), ("TS", t_id, "#D62728"), ("TG-SAC v3 (S)", t_v3, "#1F77B4"), ("Oracle TS", t_orc, "#2CA02C")],
+        ),
     ]
 
     for ax, npz_data, title, entries in panels:

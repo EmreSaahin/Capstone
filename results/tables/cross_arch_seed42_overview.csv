@@ -1,4 +1,4 @@
-model,architecture,clean_acc_pct,s5_acc_pct,t_id,t_dual,best_beta,raw_shift_ece,ts_shift_ece,ets_shift_ece,tg_sac_dual_shift_ece,iso_shift_ece,oracle_shift_ece,ts_ece_inv_75,iso_nll_inv_75,iso_max_delta_nll,spearman_S,spearman_dz,spearman_ent
-resnet50,ResNet-50 (CNN),94.73,58.85,1.6528,1.6729,0.5,0.1725,0.1094,0.1051,0.1071,0.0881,0.0292,0,70,2.4646,-0.9858,-0.9867,-0.9963
-wrn28_10,WideResNet-28-10 (Wide CNN),95.88,60.59,1.3819,1.3934,1.0,0.1558,0.1119,0.108,0.1104,0.094,0.0281,0,75,1.6488,-0.9899,-0.995,-0.9958
-vit_small,ViT-Small/16 (Transformer),97.88,79.75,1.8098,1.9113,0.0,0.0797,0.0456,0.0425,0.04,0.0353,0.0173,0,68,0.4761,-0.984,-0.9913,-0.9966
+model,architecture,clean_acc_pct,s5_acc_pct,t_id,raw_shift_ece,ts_shift_ece,ets_shift_ece,iso_smooth_shift_ece,v3_s_shift_ece,v3_ent_shift_ece,v3_msp_shift_ece,oracle_shift_ece,v3_s_shift_nll,ts_shift_nll,iso_smooth_worse_ts_nll_75,v3_s_ece_inv_75,spearman_S,spearman_S_ci_lo,spearman_S_ci_hi,spearman_ent
+resnet50,ResNet-50 (CNN),94.73,58.85,1.6528,0.1725,0.1094,0.1051,0.083,0.0363,0.0404,0.04,0.0292,0.7718,0.8786,24,0,-0.9858,-0.9919,-0.971,-0.9963
+wrn28_10,WideResNet-28-10 (Wide CNN),95.88,60.59,1.3819,0.1558,0.1119,0.108,0.0892,0.0337,0.0393,0.0392,0.0281,0.7523,0.8534,40,0,-0.9899,-0.9944,-0.9754,-0.9958
+vit_small,ViT-Small/16 (Transformer),97.88,79.75,1.8098,0.0797,0.0456,0.0425,0.0299,0.0215,0.0208,0.0208,0.0173,0.3633,0.3881,39,0,-0.984,-0.9947,-0.9645,-0.9966

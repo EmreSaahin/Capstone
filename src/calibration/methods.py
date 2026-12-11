@@ -97,11 +97,13 @@ class MulticlassIsotonicCalibrator:
             self.calibrators.append(ir)
         return self
 
-    def predict_proba(self, logits: np.ndarray, eps: float = 1e-12) -> np.ndarray:
+    def predict_proba(self, logits: np.ndarray, eps: float = 1e-12, smooth_eps: float = 0.0) -> np.ndarray:
         probs = softmax_np(logits, temperature=1.0)
         calibrated = np.zeros_like(probs)
         for c, ir in enumerate(self.calibrators):
             calibrated[:, c] = ir.predict(probs[:, c])
+        if smooth_eps > 0.0:
+            calibrated = np.clip(calibrated, float(smooth_eps), 1.0)
         row_sums = np.sum(calibrated, axis=1, keepdims=True)
         zero_mask = (row_sums <= eps).squeeze(-1)
         if np.any(zero_mask):

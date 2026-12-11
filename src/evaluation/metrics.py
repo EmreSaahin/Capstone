@@ -127,14 +127,20 @@ def paired_bootstrap_delta(
     brier_i_raw = np.sum((probs_raw - one_hot) ** 2, axis=1)
     brier_diff_i = brier_i_cal - brier_i_raw
 
+    p_true_cal = np.clip(probs_cal[np.arange(n), labels], 1e-12, 1.0)
+    p_true_raw = np.clip(probs_raw[np.arange(n), labels], 1e-12, 1.0)
+    nll_diff_i = (-np.log(p_true_cal)) - (-np.log(p_true_raw))
+
     point_ece_cal = compute_ece(probs_cal, labels, n_bins=n_bins)
     point_ece_raw = compute_ece(probs_raw, labels, n_bins=n_bins)
     point_delta_ece = point_ece_cal - point_ece_raw
     point_delta_brier = float(np.mean(brier_diff_i))
+    point_delta_nll = float(np.mean(nll_diff_i))
 
     rng = np.random.default_rng(seed)
     delta_eces = np.empty(n_boot, dtype=np.float64)
     delta_briers = np.empty(n_boot, dtype=np.float64)
+    delta_nlls = np.empty(n_boot, dtype=np.float64)
 
     for b in range(n_boot):
         idx = rng.integers(0, n, size=n)
@@ -143,10 +149,12 @@ def paired_bootstrap_delta(
         ece_r = _fast_ece_from_prebinned(bins_raw, conf_raw, corr_raw, counts, n_bins)
         delta_eces[b] = ece_c - ece_r
         delta_briers[b] = float(np.dot(counts, brier_diff_i) / n)
+        delta_nlls[b] = float(np.dot(counts, nll_diff_i) / n)
 
     alpha = 1.0 - ci_level
     ece_lo, ece_hi = np.quantile(delta_eces, [alpha / 2.0, 1.0 - alpha / 2.0])
     bs_lo, bs_hi = np.quantile(delta_briers, [alpha / 2.0, 1.0 - alpha / 2.0])
+    nll_lo, nll_hi = np.quantile(delta_nlls, [alpha / 2.0, 1.0 - alpha / 2.0])
 
     return {
         "delta_ece": float(point_delta_ece),
@@ -157,4 +165,44 @@ def paired_bootstrap_delta(
         "delta_brier_ci_low": float(bs_lo),
         "delta_brier_ci_high": float(bs_hi),
         "inversion_brier_confirmed": bool(bs_lo > 0.0),
+        "delta_nll": float(point_delta_nll),
+        "delta_nll_ci_low": float(nll_lo),
+        "delta_nll_ci_high": float(nll_hi),
+        "inversion_nll_confirmed": bool(nll_lo > 0.0),
+    }
+
+
+def cluster_bootstrap_spearman(
+    x: np.ndarray,
+    y: np.ndarray,
+    clusters: np.ndarray,
+    n_boot: int = 2000,
+    ci_level: float = 0.95,
+    seed: int = 12345,
+) -> Dict[str, Any]:
+    from scipy.stats import spearmanr
+
+    x_arr = np.asarray(x, dtype=np.float64)
+    y_arr = np.asarray(y, dtype=np.float64)
+    c_arr = np.asarray(clusters)
+    uniq = np.unique(c_arr)
+    cluster_indices = [np.where(c_arr == u)[0] for u in uniq]
+
+    point_rho = float(spearmanr(x_arr, y_arr).statistic)
+    rng = np.random.default_rng(seed)
+    boot_rhos = np.empty(n_boot, dtype=np.float64)
+    n_c = len(cluster_indices)
+    for b in range(n_boot):
+        chosen = rng.integers(0, n_c, size=n_c)
+        idx = np.concatenate([cluster_indices[i] for i in chosen])
+        boot_rhos[b] = float(spearmanr(x_arr[idx], y_arr[idx]).statistic)
+
+    alpha = 1.0 - ci_level
+    lo, hi = np.nanquantile(boot_rhos, [alpha / 2.0, 1.0 - alpha / 2.0])
+    return {
+        "spearman_rho": point_rho,
+        "cluster_ci_low": float(lo),
+        "cluster_ci_high": float(hi),
+        "n_clusters": int(n_c),
+        "n_boot": int(n_boot),
     }
