@@ -1,0 +1,13 @@
+{
+  "model": "resnet50",
+  "seed": 44,
+  "epochs": 200,
+  "final_clean_test_acc": 0.95,
+  "peak_logged_test_acc": 0.9504,
+  "cal_5k_acc": 0.9522,
+  "train_minutes": 151.25,
+  "cache_minutes": 4.9,
+  "cached_cifar10c_subsets": 75,
+  "device": "Tesla T4",
+  "split_cal_sha256": "d6447bd2df556012"
+}
