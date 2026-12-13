@@ -1,0 +1,16 @@
+model,architecture,signal,rho_mean,rho_std,min_cluster_ci_low,max_cluster_ci_high
+resnet50,ResNet-50 (CNN),shift_score_S,-0.98437,0.00306,-0.99445,-0.95576
+resnet50,ResNet-50 (CNN),mmd_norm,-0.96731,0.00233,-0.98699,-0.9266
+resnet50,ResNet-50 (CNN),d_z,-0.94603,0.06787,-0.9924,-0.67606
+resnet50,ResNet-50 (CNN),fallback_msp_drift,-0.9968,0.00196,-0.9994,-0.98596
+resnet50,ResNet-50 (CNN),fallback_ent_drift,-0.99766,0.00137,-0.99955,-0.98929
+wrn28_10,WideResNet-28-10 (Wide CNN),shift_score_S,-0.9849,0.00522,-0.99445,-0.93524
+wrn28_10,WideResNet-28-10 (Wide CNN),mmd_norm,-0.96886,0.00887,-0.99015,-0.90337
+wrn28_10,WideResNet-28-10 (Wide CNN),d_z,-0.99408,0.00132,-0.99784,-0.98053
+wrn28_10,WideResNet-28-10 (Wide CNN),fallback_msp_drift,-0.99626,0.00114,-0.99812,-0.98084
+wrn28_10,WideResNet-28-10 (Wide CNN),fallback_ent_drift,-0.99672,0.00077,-0.99844,-0.98559
+vit_small,ViT-Small/16 (Transformer),shift_score_S,-0.98481,0.00069,-0.99562,-0.96452
+vit_small,ViT-Small/16 (Transformer),mmd_norm,-0.95474,0.00166,-0.9856,-0.90874
+vit_small,ViT-Small/16 (Transformer),d_z,-0.99266,0.00264,-0.99829,-0.97813
+vit_small,ViT-Small/16 (Transformer),fallback_msp_drift,-0.99648,0.00093,-0.99855,-0.98823
+vit_small,ViT-Small/16 (Transformer),fallback_ent_drift,-0.99714,0.00095,-0.99878,-0.98957
