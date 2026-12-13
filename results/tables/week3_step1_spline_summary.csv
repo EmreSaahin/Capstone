@@ -1,0 +1,4 @@
+model,architecture,method,n_seeds,clean_acc_mean,clean_acc_std,s5_acc_mean,s5_acc_std,clean_ece_mean,clean_ece_std,shift_ece_mean,shift_ece_std,s5_ece_mean,s5_ece_std,shift_brier_mean,shift_brier_std,shift_nll_mean,shift_nll_std,s5_nll_mean,s5_nll_std,shift_auroc_mean,shift_auroc_std,total_ece_inv_225,total_brier_inv_225,total_nll_inv_225,total_worse_ts_nll_225
+resnet50,ResNet-50 (CNN),spline,3,0.94947,0.00181,0.57363,0.01772,0.00627,0.00275,0.1027,0.00946,0.19813,0.01911,0.37188,0.01822,0.91309,0.06901,1.59867,0.13589,0.83689,0.00709,0,0,0,55
+wrn28_10,WideResNet-28-10 (Wide CNN),spline,3,0.95933,0.0009,0.60357,0.00944,0.00709,0.00046,0.10436,0.00679,0.19359,0.01262,0.3524,0.01177,0.86546,0.04216,1.48872,0.08279,0.84615,0.00397,0,0,0,42
+vit_small,ViT-Small/16 (Transformer),spline,3,0.97857,0.00127,0.78094,0.0192,0.00455,0.00117,0.03812,0.00443,0.074,0.00928,0.17237,0.01391,0.39781,0.03906,0.73297,0.07032,0.90498,0.00347,0,0,0,5
