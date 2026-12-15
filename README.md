@@ -19,17 +19,25 @@ calibration_inversion/
 │   ├── data/cifar_splits.py                     # CIFAR-10 hold-out & CIFAR-10-C dataset loaders
 │   ├── models/backbones.py                      # CIFARResNet50, WideResNet-28-10, ViT-Small/16
 │   ├── calibration/methods.py                   # TS, ETS, Isotonic (raw & ε-smoothed), Oracle TS
+│   ├── calibration/shift_baselines.py           # Spline (ICLR'21), Tomani (CVPR'21), Yu MD-TS (ICML'22), Split Oracle
 │   ├── calibration/tg_sac.py                    # ShiftDetector (MMD + D_z + MSP/Ent), v2 Gate, v3 Adaptive Gate
 │   ├── evaluation/metrics.py                    # ECE-15, Brier, NLL, AUROC, 1000x paired & cluster bootstrap
 │   └── utils/repro.py                           # Seeding, device selection, config utilities
 ├── scripts/
 │   ├── prepare_data.py                          # Verify CIFAR-10 & CIFAR-10-C + deterministic splits
 │   ├── train_backbone.py                        # Local training script
-│   ├── kaggle_train_*_seed*.ipynb               # Exact SHA-256 matched Kaggle T4 training + caching notebooks
+│   ├── kaggle_train_*_seed*.ipynb               # 9 exact SHA-256 matched Kaggle T4 training + caching notebooks
 │   ├── cache_logits.py                          # Single-pass logit & penultimate feature caching
+│   ├── cache_tomani_val.py                      # 4-level Gaussian perturbation caching on cal_5k (Tomani CVPR'21)
 │   ├── run_evaluation.py                        # Full 75-subset evaluation, 1000x bootstrap CI, LOCO TG-SAC
 │   ├── plot_results.py                          # Per-model heatmaps, severity curves, reliability, shift plots
-│   └── compare_architectures.py                 # Cross-architecture tables and 300-DPI synthesis figures
+│   ├── compare_architectures.py                 # Seed-42 cross-architecture tables and 300-DPI synthesis figures
+│   ├── run_multiseed_and_ensembles.py           # 9-model 3-seed Mean±Std synthesis & 3-seed Deep Ensembles (M=3)
+│   ├── run_week3_step1_spline.py                # Week 3: Spline Calibration (Gupta et al., ICLR 2021)
+│   ├── run_week3_step2_tomani.py                # Week 3: Perturbation TS (Tomani et al., CVPR 2021)
+│   ├── run_week3_step3_yu.py                    # Week 3: Multi-Domain Regression TS (Yu et al., ICML 2022, LOCO)
+│   ├── run_week3_step4_split_oracle.py          # Week 3: Leak-free 50/50 2-fold Split Oracle TS verification
+│   └── summarize_week3.py                       # Unified 9-model Week 3 synthesis table & 2 × 300-DPI figures
 ├── checkpoints/<model>_seed<seed>/              # Tracked training logs (train_log.csv, summary.json)
 └── results/
     ├── tables/                                  # Per-subset metrics CSVs, severity summaries, JSON diagnostics
@@ -50,29 +58,34 @@ All post-hoc calibration baselines (`ts`, `ets`, `isotonic`, `isotonic_smooth` w
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Reproduce per-subset metrics, severity summaries, bootstrap CIs, and LOCO TG-SAC v2/v3 tables
-#    Outputs: results/tables/<run_id>_metrics.csv, <run_id>_summary_by_severity.csv,
-#             <run_id>_inversion_summary.csv, <run_id>_summary.json
-python scripts/run_evaluation.py --model resnet50 --seed 42
-python scripts/run_evaluation.py --model wrn28_10 --seed 42
-python scripts/run_evaluation.py --model vit_small --seed 42
-python scripts/run_evaluation.py --model vit_small --seed 43
-python scripts/run_evaluation.py --model vit_small --seed 44
+# 1. Reproduce per-subset metrics, severity summaries, bootstrap CIs, and LOCO TG-SAC v2/v3 tables (all 9 models)
+for model in resnet50 wrn28_10 vit_small; do
+  for seed in 42 43 44; do
+    python scripts/run_evaluation.py --model "$model" --seed "$seed"
+    python scripts/plot_results.py --model "$model" --seed "$seed"
+  done
+done
 
-# 2. Reproduce per-model 300-DPI figures (heatmaps, severity curves, reliability diagrams, shift plots)
-python scripts/plot_results.py --model resnet50 --seed 42
-python scripts/plot_results.py --model wrn28_10 --seed 42
-python scripts/plot_results.py --model vit_small --seed 42
-
-# 3. Reproduce cross-architecture comparison tables and 300-DPI synthesis figures
-#    Outputs: results/tables/cross_arch_seed42_{overview,summary}.csv
-#             results/figures/cross_arch_seed42_{robustness_and_calibration,ece_nll_divergence,shift_predictability}.png
+# 2. Reproduce Seed-42 cross-architecture comparison & 9-model multi-seed + 3-seed Deep Ensembles (M=3)
 python scripts/compare_architectures.py --seed 42
+python scripts/run_multiseed_and_ensembles.py
+
+# 3. Reproduce Week 3 literature baselines (Spline, Tomani, Yu MD-TS, 50/50 Split Oracle) & unified synthesis
+python scripts/run_week3_step1_spline.py
+python scripts/cache_tomani_val.py
+python scripts/run_week3_step2_tomani.py
+python scripts/run_week3_step3_yu.py
+python scripts/run_week3_step4_split_oracle.py
+python scripts/summarize_week3.py
 ```
 
-## Key Verified Findings & Diagnostics
-- **Per-Subset Provenance:** Every individual subset metric, 95% paired bootstrap confidence interval (`delta_ece`, `delta_brier`, `delta_nll`), `miscls_auroc`, and optimal Oracle temperature (`t_applied` for `method == "oracle_ts"`, e.g. ResNet-50 peak `T_oracle = 5.85` on `impulse_noise`, Severity 5) is recorded in `results/tables/<run_id>_metrics.csv` and summarized in `results/tables/<run_id>_summary.json`.
-- **Zero TS ECE Inversion Across Standard Supervised Models:** Standard Temperature Scaling yields `0 / 75` confirmed ECE inversions across all completed models (`ResNet-50`, `WideResNet-28-10`, and 3 seeds of `ViT-Small/16`) because all supervised models become overconfident ($T_{\text{ID}} \in [1.38, 1.85]$) and optimal Oracle temperatures rise monotonically under shift.
-- **Bidirectional Shift-Adaptive Calibration (TG-SAC v3, Strict LOCO-CV):** Replacing the damping-only v1/v2 gate with a 2-parameter bidirectional log-saturated scaling law $T_{\text{eff}}(u) = \text{clip}(T_{\text{ID}} \exp(w \log(1 + \kappa u_+)), 1, 10)$ cuts shifted ECE by **54%–70%** relative to TS with `0` inversions across all unseen corruption families—approaching Oracle TS on ECE, Brier, and NLL simultaneously. Feature-space `Shift Score S` leads on CNNs, whereas lightweight streaming `Entropy/MSP Drift` leads on `ViT-Small/16`.
-- **Isotonic Regression NLL Diagnostic ($\epsilon$-Smoothing + 95% Bootstrap CI):** Unsmoothed Isotonic Regression (fitted on `cal_5k`) maps ~`1–2%` of shifted true labels to `p = 0`, driving large `log(0)` NLL spikes worse than Raw Softmax. Applying $\epsilon = 10^{-3}$ smoothing removes the `worse than Raw` blow-up, yet smoothed Isotonic still suffers statistically significant NLL degradation relative to TS (95% bootstrap CI) across the vast majority of shifted subsets while ranking best on binned ECE-15.
-- **Cluster-Bootstrap Rank Correlation:** To account for shared test images and repeated corruption families across severities, Spearman rank correlations between shift signals and TS $\Delta\text{ECE}$ are reported with 15-corruption cluster-bootstrap 95% confidence intervals rather than naive independence $p$-values.
+## Key Verified Findings & Diagnostics (All 9 Models, 675 Shifted Subsets)
+- **Per-Subset Provenance:** Every individual subset metric, 95% paired bootstrap confidence interval (`delta_ece`, `delta_brier`, `delta_nll`), `miscls_auroc`, and optimal Oracle temperature (`t_applied` for `method == "oracle_ts"`) is recorded across all 9 models (`{resnet50, wrn28_10, vit_small} × seeds {42, 43, 44}`) in `results/tables/<run_id>_metrics.csv` and summarized in `results/tables/multiseed_9model_summary.csv` and `results/tables/week3_baselines_summary.csv`.
+- **Bidirectional Shift-Adaptive Calibration (TG-SAC v3, Strict LOCO-CV):** Replacing the damping-only v1/v2 gate with a 2-parameter bidirectional log-saturated scaling law $T_{\text{eff}}(u) = \text{clip}(T_{\text{ID}} \exp(w \log(1 + \kappa u_+)), 1, 10)$ cuts shifted ECE by **56%–72%** relative to TS with **`0 / 675` inversions** across all unseen corruption families (`ResNet-50`: `0.1120 → 0.0315`; `WRN-28-10`: `0.1166 → 0.0346`; `ViT-Small`: `0.0492 → 0.0215`), approaching leak-free Oracle TS on ECE, Brier, and NLL simultaneously. Feature-space `Shift Score S` leads on all `6 / 6` CNN runs, whereas lightweight streaming `Entropy/MSP Drift` leads on all `3 / 3` ViT runs.
+- **1× Single-Model TG-SAC v3 vs. 3× Deep Ensembles (`M = 3`):** A single model with `TG-SAC v3` achieves **3.0×–3.3× lower shifted ECE** on CNNs (`0.0315` vs `0.1031` ResNet; `0.0346` vs `0.1023` WRN) and **41% lower ECE** on ViT (`0.0215` vs `0.0362`) than a 3× compute `Deep Ensemble (Raw)`. Combining `Deep Ensemble + v3-S` on CNNs beats single-model Oracle NLL (`0.7327` ResNet, `0.6958` WRN, `0` inv), while on ViT ensembles averaging already softens confidence so member-level `v3` triggers over-softening inversion (`12–14 / 75`) and `ens_member_ts` is optimal (`0.0173` ECE, `0 / 75` inv).
+- **Static-Temperature Trade-Off & Literature Baselines (Week 3):**
+  - **Spline Calibration (Gupta et al., ICLR 2021):** Best Clean ECE across all 3 architectures (`0.0046–0.0071`) with `0 / 675` inversions, yet remains severely overconfident under shift (`0.1027` ResNet, `0.1044` WRN, `0.0381` ViT — 3× worse than `TG-SAC v3` on CNNs).
+  - **Perturbation TS (Tomani et al., CVPR 2021):** High static temperature (`T ≈ 2.97–3.96`) improves Severity-5 ECE over plain TS (`0.135–0.161` vs `0.213`), but triggers catastrophic underconfidence inversion on Clean (`9 / 9`, `100%`) and shifted subsets (**`437 / 675`**, `64.7%`).
+  - **Multi-Domain Regression TS (Yu et al., ICML 2022, Strict LOCO-CV):** Strong dynamic baseline (`0.032–0.035` CNN, `0.023–0.027` ViT), yet un-saturated linear regression extrapolates sharply on unseen extreme shifts (`impulse_noise` S5: `T = 4.44`, `max_ECE = 0.229`, `1` confirmed inversion on ViT) and drifts on Clean (`0.0119` vs `0.0092`). Our 2-parameter log-saturated `TG-SAC v3` outperforms 5-feature Ridge (`Yu Multi-5D`) across all 3 architectures with `0 / 675` inversions and `38–43%` lower ViT tail ECE.
+  - **50/50 Split Oracle TS Verification:** Disjoint 2-fold out-of-sample Oracle TS matches full-subset `oracle_ts` within `|ΔECE| ≤ 0.00008` and `ΔNLL ≤ 0.00012` (`|T_A - T_B| ≈ 0.03`), confirming negligible in-sample optimism bias.
+- **Isotonic Regression NLL Diagnostic & Cluster-Bootstrap CIs:** Unsmoothed Isotonic maps ~`1–2%` of shifted true labels to `p = 0` (`log(0)` blow-up); $\epsilon = 10^{-3}$ smoothing eliminates `worse than Raw` blow-ups (`0 / 675`), yet smoothed Isotonic still loses significantly to TS on NLL (`95%` bootstrap CI). All Spearman rank correlations use 15-corruption cluster-bootstrap 95% confidence intervals rather than naive independence $p$-values.
