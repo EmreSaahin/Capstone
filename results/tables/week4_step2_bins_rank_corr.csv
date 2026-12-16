@@ -1,0 +1,10 @@
+model,architecture,comparison,method_level_spearman,method_level_kendall,subset_level_spearman,subset_level_mad
+resnet50,ResNet-50 (CNN),ece_15_vs_ece_10,1.0,1.0,0.99776,0.00082
+resnet50,ResNet-50 (CNN),ece_15_vs_ece_30,1.0,1.0,0.99726,0.00129
+resnet50,ResNet-50 (CNN),ece_15_vs_adaece_15,1.0,1.0,0.99614,0.00104
+wrn28_10,WideResNet-28-10 (Wide CNN),ece_15_vs_ece_10,1.0,1.0,0.99734,0.00105
+wrn28_10,WideResNet-28-10 (Wide CNN),ece_15_vs_ece_30,1.0,1.0,0.9967,0.00152
+wrn28_10,WideResNet-28-10 (Wide CNN),ece_15_vs_adaece_15,0.99091,0.96364,0.99547,0.00155
+vit_small,ViT-Small/16 (Transformer),ece_15_vs_ece_10,1.0,1.0,0.99314,0.00101
+vit_small,ViT-Small/16 (Transformer),ece_15_vs_ece_30,1.0,1.0,0.99025,0.00207
+vit_small,ViT-Small/16 (Transformer),ece_15_vs_adaece_15,1.0,1.0,0.98417,0.00278

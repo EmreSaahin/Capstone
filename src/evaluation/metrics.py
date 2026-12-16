@@ -51,6 +51,21 @@ def compute_ece(
     return float(ece)
 
 
+def compute_adaece(probs: np.ndarray, labels: np.ndarray, n_bins: int = 15) -> float:
+    confidences = np.max(probs, axis=1)
+    predictions = np.argmax(probs, axis=1)
+    accuracies = (predictions == labels).astype(np.float64)
+    order = np.argsort(confidences, kind="mergesort")
+    bins = np.array_split(order, int(n_bins))
+    n = len(labels)
+    ada_ece = 0.0
+    for b_idx in bins:
+        cnt = len(b_idx)
+        if cnt > 0:
+            ada_ece += (cnt / n) * abs(float(np.mean(accuracies[b_idx])) - float(np.mean(confidences[b_idx])))
+    return float(ada_ece)
+
+
 def compute_brier(probs: np.ndarray, labels: np.ndarray) -> float:
     n, k = probs.shape
     one_hot = np.zeros((n, k), dtype=np.float64)
