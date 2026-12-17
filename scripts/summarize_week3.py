@@ -68,8 +68,8 @@ def build_unified_summary(tables_dir: Path, raw_dfs: Dict[str, pd.DataFrame]) ->
         ("core", ms_df, "isotonic_smooth", "Static Clean", "Iso Smooth"),
         ("spline", sp_df, "spline", "Static Clean", "Spline (ICLR'21)"),
         ("tomani", tm_df, "tomani_pert_ts", "Static Perturbed", "Tomani (CVPR'21)"),
-        ("yu", yu_df, "yu_linear_s_loco", "Dynamic LOCO", "Yu Lin-S (ICML'22)"),
-        ("yu", yu_df, "yu_mdts_multi_loco", "Dynamic LOCO", "Yu Multi-5D (ICML'22)"),
+        ("yu", yu_df, "yu_linear_s_loco", "Dynamic LOCO", "Yu Lin-S (NeurIPS'22)"),
+        ("yu", yu_df, "yu_mdts_multi_loco", "Dynamic LOCO", "Yu Multi-5D (NeurIPS'22)"),
         ("core", ms_df, "tg_sac_v3_s_loco", "Proposed LOCO", "TG-SAC v3 (S)"),
         ("core", ms_df, "tg_sac_v3_ent_loco", "Proposed LOCO", "TG-SAC v3 (Ent)"),
         ("ensemble", en_df, "ens_raw", "Ensemble 3x", "Deep Ens Raw (3x)"),
@@ -151,8 +151,8 @@ def plot_baselines_comparison(summary_df: pd.DataFrame, figs_dir: Path) -> None:
         ("ts", "TS", "#D62728"),
         ("spline", "Spline\nICLR'21", "#FF7F0E"),
         ("tomani_pert_ts", "Tomani\nCVPR'21", "#9467BD"),
-        ("yu_linear_s_loco", "Yu Lin-S\nICML'22", "#8C564B"),
-        ("yu_mdts_multi_loco", "Yu Multi\nICML'22", "#C49C94"),
+        ("yu_linear_s_loco", "Yu Lin-S\nNeurIPS'22", "#8C564B"),
+        ("yu_mdts_multi_loco", "Yu Multi\nNeurIPS'22", "#C49C94"),
         ("tg_sac_v3_s_loco", "TG-SAC\nv3-S", "#1F77B4"),
         ("tg_sac_v3_ent_loco", "TG-SAC\nv3-Ent", "#17BECF"),
         ("split_oracle_ts", "Split\nOracle", "#2CA02C"),
@@ -200,7 +200,7 @@ def plot_baselines_comparison(summary_df: pd.DataFrame, figs_dir: Path) -> None:
                 )
 
             ax.set_xticks(x)
-            ax.set_xticklabels([lbl for _, lbl, _ in bar_methods], fontsize=7.5)
+            ax.set_xticklabels([lbl for _, lbl, _ in bar_methods], fontsize=6.7)
             if col_idx == 0:
                 ax.set_ylabel(ylabel, fontweight="bold", fontsize=10.5)
             if row_idx == 0:
@@ -208,7 +208,7 @@ def plot_baselines_comparison(summary_df: pd.DataFrame, figs_dir: Path) -> None:
             ax.grid(True, axis="y", alpha=0.35)
 
     fig.suptitle(
-        "Week 3 Literature Baselines vs. Proposed TG-SAC v3 across 9 Models (3-Seed Mean ± Std, 75 CIFAR-10-C Subsets)",
+        "Literature Baselines vs. Proposed TG-SAC v3 across 9 Models (3-Seed Mean ± Std, 75 CIFAR-10-C Subsets)",
         fontsize=13.5,
         fontweight="bold",
         y=1.01,
@@ -234,7 +234,7 @@ def plot_severity_comparison(raw_dfs: Dict[str, pd.DataFrame], figs_dir: Path) -
             ("TS (Static Clean)", core_m[core_m["method"] == "ts"], "#D62728", "--", "s", 1.9),
             ("Spline (ICLR'21)", spline_m[spline_m["method"] == "spline"], "#FF7F0E", ":", "D", 1.9),
             ("Tomani (CVPR'21)", tomani_m[tomani_m["method"] == "tomani_pert_ts"], "#9467BD", "-.", "v", 2.0),
-            ("Yu Multi-5D (ICML'22)", yu_m[yu_m["method"] == "yu_mdts_multi_loco"], "#8C564B", "--", "^", 1.9),
+            ("Yu Multi-5D (NeurIPS'22)", yu_m[yu_m["method"] == "yu_mdts_multi_loco"], "#8C564B", "--", "^", 1.9),
             (f"TG-SAC v3-{v3_tag} (Ours)", core_m[core_m["method"] == best_v3], "#1F77B4", "-", "o", 2.5),
             ("Split Oracle (50/50)", split_m[split_m["method"] == "split_oracle_ts"], "#2CA02C", ":", "P", 2.0),
         ]
