@@ -1,0 +1,110 @@
+[
+  {
+    "figure_number": "Figure 1",
+    "chapter": "Chapter 5",
+    "section": "5.1 Fine-Grained Inversion Mapping",
+    "file": "results/figures/resnet50_seed42_ts_heatmap_delta_ece.png",
+    "resolution": "2580x2550",
+    "dpi": 300,
+    "caption": "Fine-grained Temperature Scaling calibration inversion heatmap across all 15 CIFAR-10-C corruptions and 5 severity levels for ResNet-50 (Seed 42). Negative delta-ECE values across every cell confirm zero statistically significant TS inversions under standard supervised training, with the largest gains appearing under severe noise and blur."
+  },
+  {
+    "figure_number": "Figure 2",
+    "chapter": "Chapter 5",
+    "section": "5.1 Fine-Grained Inversion Mapping",
+    "file": "results/figures/resnet50_seed42_reliability_diagrams.png",
+    "resolution": "3540x1470",
+    "dpi": 300,
+    "caption": "Reliability diagrams for ResNet-50 (Seed 42) across Clean Test, Gaussian Noise Severity 5, and Fog Severity 5. Static Temperature Scaling remains visibly overconfident under severe distribution shift, whereas bidirectional TG-SAC v3 aligns predicted confidence closely with empirical accuracy without target labels."
+  },
+  {
+    "figure_number": "Figure 3",
+    "chapter": "Chapter 5",
+    "section": "5.2 Cross-Architecture Robustness and Calibration",
+    "file": "results/figures/cross_arch_seed42_robustness_and_calibration.png",
+    "resolution": "4989x1536",
+    "dpi": 300,
+    "caption": "Cross-architecture comparison of Top-1 accuracy, shifted ECE, and shifted NLL across ResNet-50, WideResNet-28-10, and ViT-Small/16 (Seed 42). ViT-Small retains substantially higher accuracy and lower raw miscalibration under shift than convolutional backbones, while TG-SAC v3 narrows the gap to Oracle TS across all three families."
+  },
+  {
+    "figure_number": "Figure 4",
+    "chapter": "Chapter 5",
+    "section": "5.3 ECE-NLL Metric Divergence and Isotonic Smoothing",
+    "file": "results/figures/cross_arch_seed42_ece_nll_divergence.png",
+    "resolution": "4806x1656",
+    "dpi": 300,
+    "caption": "ECE versus NLL divergence under distribution shift across all three architectures, highlighting the Isotonic Regression diagnostic. Unsmoothed Isotonic assigns near-zero probability to shifted true labels and suffers severe log-loss spikes; epsilon smoothing removes the raw blow-up, yet smoothed Isotonic still degrades NLL relative to plain TS across hundreds of subsets."
+  },
+  {
+    "figure_number": "Figure 5",
+    "chapter": "Chapter 5",
+    "section": "5.4 Shift Predictability and Cluster-Bootstrap Correlation",
+    "file": "results/figures/cross_arch_seed42_shift_predictability.png",
+    "resolution": "4811x1696",
+    "dpi": 300,
+    "caption": "Monotonic relationship between unsupervised test-time shift signals and Temperature Scaling calibration error across 75 CIFAR-10-C subsets, annotated with 15-corruption cluster-bootstrap 95% Spearman confidence intervals."
+  },
+  {
+    "figure_number": "Figure 6",
+    "chapter": "Chapter 5",
+    "section": "5.5 Multi-Seed Synthesis and Deep Ensemble Comparison",
+    "file": "results/figures/multiseed_9model_comparison.png",
+    "resolution": "5112x2613",
+    "dpi": 300,
+    "caption": "Nine-model multi-seed synthesis reporting 3-seed mean and standard deviation across Seeds 42 to 44 against 3-seed Deep Ensembles on shifted ECE and NLL. Single-model TG-SAC v3 outperforms raw 3x Deep Ensembles on calibration error across all three architectures."
+  },
+  {
+    "figure_number": "Figure 7",
+    "chapter": "Chapter 5",
+    "section": "5.5 Multi-Seed Synthesis and Deep Ensemble Comparison",
+    "file": "results/figures/deep_ensemble_vs_tgsac_v3.png",
+    "resolution": "4812x3400",
+    "dpi": 300,
+    "caption": "Compute-efficiency and calibration frontier from Clean to Severity 5 comparing single-model TS and TG-SAC v3 against 3-seed Deep Ensembles. Combining Deep Ensembles with TG-SAC v3 beats single-model Oracle NLL on CNNs, whereas averaging ViT seeds already softens confidence and makes member-level TS optimal."
+  },
+  {
+    "figure_number": "Figure 8",
+    "chapter": "Chapter 6",
+    "section": "6.1 Literature Baselines and Leak-Free Oracle Verification",
+    "file": "results/figures/week3_baselines_comparison.png",
+    "resolution": "5491x2736",
+    "dpi": 300,
+    "caption": "Comparison of literature baselines including Spline (ICLR 2021), Tomani Perturbation TS (CVPR 2021), and Yu Multi-Domain Regression TS (NeurIPS 2022) against TG-SAC v3 and 50/50 Split Oracle TS across all 9 models. Red labels indicate statistically confirmed ECE inversions, peaking at 437 of 675 shifted subsets under Tomani."
+  },
+  {
+    "figure_number": "Figure 9",
+    "chapter": "Chapter 6",
+    "section": "6.1 Literature Baselines and Leak-Free Oracle Verification",
+    "file": "results/figures/week3_severity_comparison.png",
+    "resolution": "5131x2680",
+    "dpi": 300,
+    "caption": "Calibration trajectory from Clean to Severity 5 exposing the static-temperature trade-off across all three architectures. Clean-fitted TS and Spline degrade rapidly with shift, perturbation-fitted Tomani starts severely underconfident on Clean and mild shifts before crossing TS at Severity 5, and dynamic TG-SAC v3 tracks the leak-free 50/50 Split Oracle across every severity."
+  },
+  {
+    "figure_number": "Figure 10",
+    "chapter": "Chapter 6",
+    "section": "6.2 Calibration Set Size and ECE Binning Ablations",
+    "file": "results/figures/week4_ablation_ncal_and_bins.png",
+    "resolution": "5251x2797",
+    "dpi": 300,
+    "caption": "Nine-model ablation of calibration set size from 1,000 to 5,000 samples (top) and ECE binning sensitivity across 10, 15, and 30 uniform bins plus equal-mass AdaECE-15 (bottom). TG-SAC v3 stays flat under 5x fewer calibration samples while Isotonic NLL degrades sharply, and method rankings maintain Spearman correlation of at least 0.991 to 1.000 across all metrics."
+  },
+  {
+    "figure_number": "Figure 11",
+    "chapter": "Chapter 6",
+    "section": "6.3 Real-Time Streaming and Online EMA Deployment",
+    "file": "results/figures/week4_ablation_streaming_ema.png",
+    "resolution": "5251x2681",
+    "dpi": 300,
+    "caption": "Real-time streaming evaluation of logit-only TG-SAC v3 across mini-batch windows from 32 to 512 samples comparing stateless batches against online EMA smoothing. At W=32, online EMA cuts temperature jitter by 56% to 60% and reduces NLL overhead by 5x to 6x with zero subsets worse than raw softmax."
+  },
+  {
+    "figure_number": "Figure 12",
+    "chapter": "Chapter 6",
+    "section": "6.5 Bidirectional Stress Test Under True Inversion Regimes",
+    "file": "results/figures/week5_bidirectional_stress_test.png",
+    "resolution": "5131x2677",
+    "dpi": 300,
+    "caption": "Bidirectional TG-SAC v3 stress test across all 9 models under strict LOCO-CV and 1,000x paired bootstrap. In Regime A (underconfident backbone with T_ID < 1), static TS triggers 178 confirmed inversions and TG-SAC v3 learns w > 0 to cut shifted ECE by 56% to 72%; in Regime B (shift logit contraction), static TS triggers 601 confirmed inversions and TG-SAC v3 automatically learns negative w < 0 across every fold to reduce TS error by 47% to 74%."
+  }
+]

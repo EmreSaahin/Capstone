@@ -42,10 +42,13 @@ calibration_inversion/
 │   ├── run_week4_step2_bins_ablation.py         # ECE bin count (M in {10, 15, 30}) & equal-mass AdaECE-15 ablation
 │   ├── run_week4_step3_streaming_ablation.py    # Real-time streaming windows (W=32..512) & Online EMA ablation
 │   ├── run_week4_step4_stat_tests.py            # Cluster-15 & subset-level Sign/Wilcoxon tests + BH-FDR (q < 0.05)
-│   └── plot_week4_ablations.py                  # 2 × 300-DPI ablation synthesis figures
+│   ├── plot_week4_ablations.py                  # 2 × 300-DPI ablation synthesis figures
+│   ├── run_week5_step1_bidirectional_stress.py  # Bidirectional w > 0 & w < 0 inversion stress test (B=1000, LOCO)
+│   └── build_thesis_master_tables.py            # Cross-file numerical audit (8/8 checks) & Master Thesis Tables 1–8
 ├── checkpoints/<model>_seed<seed>/              # Tracked training logs (train_log.csv, summary.json)
 └── results/
     ├── tables/                                  # Per-subset metrics CSVs, severity summaries, JSON diagnostics
+    │   └── thesis_master/                       # Audited Master Tables 1–8, audit_report.json, FIGURE_CATALOG.md
     └── figures/                                 # 300-DPI publication figures
 ```
 
@@ -89,6 +92,10 @@ python scripts/run_week4_step2_bins_ablation.py
 python scripts/run_week4_step3_streaming_ablation.py
 python scripts/run_week4_step4_stat_tests.py
 python scripts/plot_week4_ablations.py
+
+# 5. Reproduce bidirectional (w > 0 / w < 0) inversion stress test & audited Master Thesis Tables 1–8
+python scripts/run_week5_step1_bidirectional_stress.py
+python scripts/build_thesis_master_tables.py
 ```
 
 ## Key Verified Findings & Diagnostics (All 9 Models, 675 Shifted Subsets)
@@ -106,3 +113,4 @@ python scripts/plot_week4_ablations.py
   - **Real-Time Streaming & Online EMA (`W = 32..512`, $\gamma = 0.2$):** With $W = 32$ logit-only mini-batches (312× smaller than offline batch) and $O(1)$ scalar EMA, `TG-SAC v3` stays within `ΔNLL ≤ +0.0011` (`+0.00028` on ViT) of offline batch while cutting temperature jitter by **56%–60%** (`0 / 675` worse than Raw).
   - **Cluster-15 Paired Sign/Wilcoxon Tests + BH-FDR:** Aggregated across the 15 independent corruption families, `TG-SAC v3` significantly outperforms every static baseline (`TS`, `ETS`, `Iso Smooth`, `Spline`, `Tomani`) and `3× Deep Ensemble Raw` on ECE ($q \le 0.028$, $q = 0.00014$ for `15/15` wins). The Architectural Signal Law on NLL is statistically verified: `v3-S > v3-Ent` on ResNet-50 (`14/15`, $q = 0.00033$) and WRN-28-10 (`12/15`, $q = 0.0070$), flipping significantly to `v3-Ent > v3-S` on ViT-Small (`11/15`, $q = 0.0238$), where `v3-Ent` also significantly beats `Yu Multi-5D` (`12/15`, $q = 0.0108$).
 - **Isotonic Regression NLL Diagnostic & Cluster-Bootstrap CIs:** Unsmoothed Isotonic maps ~`1–2%` of shifted true labels to `p = 0` (`log(0)` blow-up); $\epsilon = 10^{-3}$ smoothing eliminates `worse than Raw` blow-ups (`0 / 675`), yet smoothed Isotonic still loses significantly to TS on NLL (`95%` bootstrap CI). All Spearman rank correlations use 15-corruption cluster-bootstrap 95% confidence intervals rather than naive independence $p$-values.
+- **Bidirectional Inversion Stress Test & Cross-File Numerical Audit:** Under Regime A (`T_ID < 1`, Hekler et al. 2025 underconfident regime), static TS triggers `178 / 675` confirmed ECE inversions while `TG-SAC v3` learns $w > 0$ (`+0.21 to +1.15`) to cut shifted ECE by **56%–72%** (`0.112→0.032` ResNet, `0.117→0.035` WRN, `0.049→0.021` ViT). Under Regime B (shift logit contraction), static TS triggers `601 / 675` (`89%`) confirmed inversions while `TG-SAC v3` automatically learns strictly negative $w < 0$ (`-0.08 to -0.13`) across all `36 / 36` LOCO folds, cutting TS ECE by **47%–74%** without degrading Clean calibration. An automated `8 / 8` cross-file numerical audit (`results/tables/thesis_master/audit_report.json`) verifies exact `0.0` discrepancy across all experiments, exporting Master Thesis Tables 1–8 and the 12-figure 300-DPI catalog.

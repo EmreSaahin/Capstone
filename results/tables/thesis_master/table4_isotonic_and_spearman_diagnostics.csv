@@ -1,0 +1,4 @@
+Architecture,Iso_ZeroProb_Rate,Iso_Raw_NLL,Iso_Smooth_NLL,TS_NLL,Iso_Raw_Worse_TS_CI95,Iso_Smooth_Worse_TS_CI95,Spearman_S_ClusterCI,Spearman_Ent_ClusterCI
+ResNet-50 (CNN),3.02% ± 1.42%,1.5549,0.9350,0.9247,225 / 225,97 / 225,"-0.984 [-0.994, -0.956]","-0.998 [-1.000, -0.989]"
+WideResNet-28-10 (Wide CNN),2.35% ± 0.23%,1.3710,0.8891,0.8760,225 / 225,119 / 225,"-0.985 [-0.994, -0.935]","-0.997 [-0.998, -0.986]"
+ViT-Small/16 (Transformer),1.42% ± 0.57%,0.7082,0.4211,0.4161,225 / 225,119 / 225,"-0.985 [-0.996, -0.965]","-0.997 [-0.999, -0.990]"

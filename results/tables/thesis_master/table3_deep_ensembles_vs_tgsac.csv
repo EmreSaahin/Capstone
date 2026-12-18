@@ -1,0 +1,19 @@
+Architecture,Method,Compute,Clean_Acc,S5_Acc,Shift_ECE,Shift_NLL,Shift_AUROC,Confirmed_ECE_Inv
+ResNet-50 (CNN),Single TS (1x),1x,94.95% ± 0.20%,57.11% ± 1.70%,0.1120 ± 0.0098,0.9247 ± 0.0636,0.8360 ± 0.0068,0 / 225
+ResNet-50 (CNN),Single TG-SAC v3-S (1x),1x,94.95% ± 0.20%,57.11% ± 1.70%,0.0315 ± 0.0060,0.8013 ± 0.0300,0.8360 ± 0.0073,0 / 225
+ResNet-50 (CNN),Deep Ensemble Raw (3x),3x,95.70%,59.00%,0.1031,0.9814,0.8459,0 / 75
+ResNet-50 (CNN),Deep Ensemble + Member TS (3x),3x,95.72%,59.15%,0.0608,0.7854,0.8495,0 / 75
+ResNet-50 (CNN),Deep Ensemble + v3-S (3x),3x,95.72%,59.29%,0.0357,0.7327,0.8519,0 / 75
+ResNet-50 (CNN),Split Oracle TS (50/50 Leak-Free),1x (Oracle),94.95% ± 0.20%,57.11% ± 1.70%,0.0251 ± 0.0037,0.7974 ± 0.0283,0.8358,0 / 225
+WideResNet-28-10 (Wide CNN),Single TS (1x),1x,95.87% ± 0.07%,60.29% ± 0.99%,0.1166 ± 0.0074,0.8760 ± 0.0434,0.8429 ± 0.0035,0 / 225
+WideResNet-28-10 (Wide CNN),Single TG-SAC v3-S (1x),1x,95.87% ± 0.07%,60.29% ± 0.99%,0.0346 ± 0.0029,0.7555 ± 0.0184,0.8433 ± 0.0036,0 / 225
+WideResNet-28-10 (Wide CNN),Deep Ensemble Raw (3x),3x,96.48%,61.83%,0.1023,0.8663,0.8550,0 / 75
+WideResNet-28-10 (Wide CNN),Deep Ensemble + Member TS (3x),3x,96.53%,61.89%,0.0712,0.7494,0.8566,0 / 75
+WideResNet-28-10 (Wide CNN),Deep Ensemble + v3-S (3x),3x,96.53%,61.95%,0.0310,0.6958,0.8586,0 / 75
+WideResNet-28-10 (Wide CNN),Split Oracle TS (50/50 Leak-Free),1x (Oracle),95.87% ± 0.07%,60.29% ± 0.99%,0.0294 ± 0.0012,0.7527 ± 0.0173,0.8430,0 / 225
+ViT-Small/16 (Transformer),Single TS (1x),1x,97.84% ± 0.13%,77.88% ± 2.04%,0.0492 ± 0.0064,0.4161 ± 0.0404,0.9074 ± 0.0018,0 / 225
+ViT-Small/16 (Transformer),Single TG-SAC v3-Ent (1x),1x,97.84% ± 0.13%,77.88% ± 2.04%,0.0215 ± 0.0026,0.3873 ± 0.0325,0.9077 ± 0.0015,0 / 225
+ViT-Small/16 (Transformer),Deep Ensemble Raw (3x),3x,98.35%,80.45%,0.0362,0.4068,0.9102,0 / 75
+ViT-Small/16 (Transformer),Deep Ensemble + Member TS (3x),3x,98.41%,80.68%,0.0173,0.3250,0.9125,0 / 75
+ViT-Small/16 (Transformer),Deep Ensemble + v3-Ent (3x),3x,98.41%,80.84%,0.0299,0.3286,0.9139,14 / 75
+ViT-Small/16 (Transformer),Split Oracle TS (50/50 Leak-Free),1x (Oracle),97.84% ± 0.13%,77.88% ± 2.04%,0.0185 ± 0.0020,0.3850 ± 0.0320,0.9074,0 / 225

@@ -1,0 +1,19 @@
+Architecture,Streaming_Mode,Shift_ECE,Shift_NLL,Delta_NLL_vs_Batch,Temp_Jitter_Std,Worse_Than_Raw
+ResNet-50 (CNN),Stateless Mini-Batch (W=32),0.0367 ± 0.0089,0.8178 ± 0.0384,+0.00581,0.2379,0 / 225
+ResNet-50 (CNN),Online EMA γ=0.2 (W=32),0.0389 ± 0.0086,0.8132 ± 0.0372,+0.00113,0.0963,0 / 225
+ResNet-50 (CNN),Stateless Mini-Batch (W=64),0.0376 ± 0.0088,0.8150 ± 0.0377,+0.00298,0.1703,0 / 225
+ResNet-50 (CNN),Online EMA γ=0.2 (W=64),0.0390 ± 0.0083,0.8133 ± 0.0372,+0.00126,0.0927,0 / 225
+ResNet-50 (CNN),Stateless Mini-Batch (W=256),0.0391 ± 0.0089,0.8127 ± 0.0371,+0.00072,0.0975,0 / 225
+ResNet-50 (CNN),"Offline Full Batch (N=10,000)",0.0396 ± 0.0089,0.8120 ± 0.0369,+0.00000,0.0000,0 / 225
+WideResNet-28-10 (Wide CNN),Stateless Mini-Batch (W=32),0.0405 ± 0.0078,0.7711 ± 0.0283,+0.00555,0.1772,0 / 225
+WideResNet-28-10 (Wide CNN),Online EMA γ=0.2 (W=32),0.0432 ± 0.0076,0.7667 ± 0.0276,+0.00108,0.0741,0 / 225
+WideResNet-28-10 (Wide CNN),Stateless Mini-Batch (W=64),0.0417 ± 0.0077,0.7685 ± 0.0279,+0.00292,0.1283,0 / 225
+WideResNet-28-10 (Wide CNN),Online EMA γ=0.2 (W=64),0.0435 ± 0.0075,0.7668 ± 0.0276,+0.00120,0.0721,0 / 225
+WideResNet-28-10 (Wide CNN),Stateless Mini-Batch (W=256),0.0432 ± 0.0078,0.7663 ± 0.0276,+0.00072,0.0728,0 / 225
+WideResNet-28-10 (Wide CNN),"Offline Full Batch (N=10,000)",0.0439 ± 0.0078,0.7656 ± 0.0274,+0.00000,0.0000,0 / 225
+ViT-Small/16 (Transformer),Stateless Mini-Batch (W=32),0.0204 ± 0.0023,0.3890 ± 0.0328,+0.00175,0.1411,0 / 225
+ViT-Small/16 (Transformer),Online EMA γ=0.2 (W=32),0.0212 ± 0.0024,0.3876 ± 0.0326,+0.00028,0.0617,0 / 225
+ViT-Small/16 (Transformer),Stateless Mini-Batch (W=64),0.0208 ± 0.0024,0.3882 ± 0.0327,+0.00094,0.1076,0 / 225
+ViT-Small/16 (Transformer),Online EMA γ=0.2 (W=64),0.0214 ± 0.0026,0.3875 ± 0.0326,+0.00021,0.0541,0 / 225
+ViT-Small/16 (Transformer),Stateless Mini-Batch (W=256),0.0213 ± 0.0025,0.3875 ± 0.0326,+0.00023,0.0630,0 / 225
+ViT-Small/16 (Transformer),"Offline Full Batch (N=10,000)",0.0215 ± 0.0026,0.3873 ± 0.0325,+0.00000,0.0000,0 / 225

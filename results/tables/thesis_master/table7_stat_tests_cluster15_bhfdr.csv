@@ -1,0 +1,61 @@
+Architecture,Comparison,Metric,Cluster_Wins,Mean_Diff,q_BH_Sign,q_BH_Wilcoxon,Significant_q005
+ResNet-50 (CNN),tg_sac_v3_s_loco vs ts,ECE,15 / 15,-0.08051,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs ts,NLL,15 / 15,-0.12345,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs ets,ECE,15 / 15,-0.07671,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs ets,NLL,15 / 15,-0.11273,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs isotonic_smooth,ECE,14 / 15,-0.06362,0.00176,0.00023,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs isotonic_smooth,NLL,15 / 15,-0.13372,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs spline,ECE,14 / 15,-0.07117,0.00176,0.00023,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs spline,NLL,13 / 15,-0.11182,0.01254,0.00054,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs tomani_pert_ts,ECE,15 / 15,-0.19426,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs tomani_pert_ts,NLL,15 / 15,-0.20880,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco vs yu_linear_s_loco,ECE,8 / 15,-0.00054,1.00000,0.61617,No
+ResNet-50 (CNN),tg_sac_v3_s_loco vs yu_linear_s_loco,NLL,11 / 15,-0.00023,0.16403,0.29067,No
+ResNet-50 (CNN),tg_sac_v3_s_loco vs yu_mdts_multi_loco,ECE,7 / 15,-0.00217,1.00000,0.89038,No
+ResNet-50 (CNN),tg_sac_v3_s_loco vs yu_mdts_multi_loco,NLL,6 / 15,-0.00037,0.65845,0.62737,No
+ResNet-50 (CNN),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,ECE,10 / 15,-0.00809,0.37203,0.11707,No
+ResNet-50 (CNN),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,NLL,14 / 15,-0.01076,0.00176,0.00033,Yes
+ResNet-50 (CNN),isotonic_smooth vs ts,ECE,15 / 15,-0.01689,0.00014,0.00014,Yes
+ResNet-50 (CNN),isotonic_smooth vs ts,NLL,5 / 15,+0.01027,0.37203,0.16438,No
+ResNet-50 (CNN),tg_sac_v3_s_loco (1x) vs ens_raw (3x),ECE,15 / 15,-0.07155,0.00014,0.00014,Yes
+ResNet-50 (CNN),tg_sac_v3_s_loco (1x) vs ens_raw (3x),NLL,12 / 15,-0.18014,0.05551,0.00699,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs ts,ECE,15 / 15,-0.08202,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs ts,NLL,15 / 15,-0.12048,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs ets,ECE,15 / 15,-0.07809,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs ets,NLL,15 / 15,-0.11147,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs isotonic_smooth,ECE,14 / 15,-0.05757,0.00176,0.00023,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs isotonic_smooth,NLL,15 / 15,-0.13359,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs spline,ECE,14 / 15,-0.06975,0.00176,0.00023,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs spline,NLL,14 / 15,-0.11000,0.00176,0.00023,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs tomani_pert_ts,ECE,15 / 15,-0.14440,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs tomani_pert_ts,NLL,15 / 15,-0.15080,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs yu_linear_s_loco,ECE,5 / 15,+0.00037,0.37203,0.69420,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs yu_linear_s_loco,NLL,8 / 15,-0.00008,1.00000,0.54301,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs yu_mdts_multi_loco,ECE,4 / 15,-0.00017,0.16403,0.49232,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs yu_mdts_multi_loco,NLL,5 / 15,+0.00038,0.37203,0.31115,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,ECE,9 / 15,-0.00932,0.65845,0.31115,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,NLL,12 / 15,-0.01013,0.05551,0.00699,Yes
+WideResNet-28-10 (Wide CNN),isotonic_smooth vs ts,ECE,15 / 15,-0.02445,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),isotonic_smooth vs ts,NLL,3 / 15,+0.01310,0.05551,0.05301,No
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco (1x) vs ens_raw (3x),ECE,15 / 15,-0.06773,0.00014,0.00014,Yes
+WideResNet-28-10 (Wide CNN),tg_sac_v3_s_loco (1x) vs ens_raw (3x),NLL,8 / 15,-0.11086,1.00000,0.24123,No
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs ts,ECE,15 / 15,-0.02777,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs ts,NLL,15 / 15,-0.02877,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs ets,ECE,15 / 15,-0.02460,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs ets,NLL,15 / 15,-0.02828,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs isotonic_smooth,ECE,11 / 15,-0.00909,0.16403,0.02803,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs isotonic_smooth,NLL,15 / 15,-0.03379,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs spline,ECE,14 / 15,-0.01665,0.00176,0.00023,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs spline,NLL,10 / 15,-0.01052,0.37203,0.24123,No
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs tomani_pert_ts,ECE,15 / 15,-0.06240,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs tomani_pert_ts,NLL,15 / 15,-0.06072,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs yu_linear_s_loco,ECE,13 / 15,-0.00522,0.01254,0.00106,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs yu_linear_s_loco,NLL,15 / 15,-0.00496,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs yu_mdts_multi_loco,ECE,10 / 15,-0.00154,0.37203,0.24123,No
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco vs yu_mdts_multi_loco,NLL,12 / 15,-0.00212,0.05551,0.01079,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,ECE,6 / 15,+0.00112,0.65845,0.22678,No
+ViT-Small/16 (Transformer),tg_sac_v3_s_loco vs tg_sac_v3_ent_loco,NLL,4 / 15,+0.00091,0.16403,0.02380,Yes
+ViT-Small/16 (Transformer),isotonic_smooth vs ts,ECE,15 / 15,-0.01868,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),isotonic_smooth vs ts,NLL,6 / 15,+0.00501,0.65845,0.51754,No
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco (1x) vs ens_raw (3x),ECE,15 / 15,-0.01469,0.00014,0.00014,Yes
+ViT-Small/16 (Transformer),tg_sac_v3_ent_loco (1x) vs ens_raw (3x),NLL,5 / 15,-0.01946,0.37203,0.69420,No

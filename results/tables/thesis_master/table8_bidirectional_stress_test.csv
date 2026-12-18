@@ -1,0 +1,31 @@
+Regime,Architecture,Method,T_ID,T_Shift_Mean,Learned_w,Clean_ECE,Shift_ECE,Shift_NLL,Confirmed_ECE_Inv,Confirmed_NLL_Inv
+Regime A: Underconfident (T_ID < 1),ResNet-50 (CNN),raw,0.541,1.000,—,0.1458,0.1204 ± 0.0046,0.8816 ± 0.0353,0 / 225,0 / 225
+Regime A: Underconfident (T_ID < 1),ResNet-50 (CNN),ts,0.541,0.541,—,0.0092,0.1120 ± 0.0098,0.9247 ± 0.0636,71 / 225,76 / 225
+Regime A: Underconfident (T_ID < 1),ResNet-50 (CNN),tg_sac_v2_loco,0.541,0.696,—,0.0092,0.0556 ± 0.0030,0.8184 ± 0.0329,7 / 225,8 / 225
+Regime A: Underconfident (T_ID < 1),ResNet-50 (CNN),tg_sac_v3_loco,0.541,0.752,+1.15 ± 0.67,0.0092,0.0315 ± 0.0060,0.8013 ± 0.0300,11 / 225,13 / 225
+Regime A: Underconfident (T_ID < 1),ResNet-50 (CNN),oracle_ts,0.541,0.779,—,0.0090,0.0251 ± 0.0037,0.7973 ± 0.0284,3 / 225,0 / 225
+Regime A: Underconfident (T_ID < 1),WideResNet-28-10 (Wide CNN),raw,0.459,1.000,—,0.2426,0.1842 ± 0.0028,0.9096 ± 0.0173,0 / 225,0 / 225
+Regime A: Underconfident (T_ID < 1),WideResNet-28-10 (Wide CNN),ts,0.459,0.459,—,0.0090,0.1166 ± 0.0074,0.8760 ± 0.0434,62 / 225,63 / 225
+Regime A: Underconfident (T_ID < 1),WideResNet-28-10 (Wide CNN),tg_sac_v2_loco,0.459,0.612,—,0.0090,0.0632 ± 0.0039,0.7776 ± 0.0202,11 / 225,6 / 225
+Regime A: Underconfident (T_ID < 1),WideResNet-28-10 (Wide CNN),tg_sac_v3_loco,0.459,0.643,+0.87 ± 0.38,0.0090,0.0346 ± 0.0029,0.7555 ± 0.0184,13 / 225,11 / 225
+Regime A: Underconfident (T_ID < 1),WideResNet-28-10 (Wide CNN),oracle_ts,0.459,0.649,—,0.0085,0.0295 ± 0.0013,0.7526 ± 0.0173,7 / 225,0 / 225
+Regime A: Underconfident (T_ID < 1),ViT-Small/16 (Transformer),raw,0.613,1.000,—,0.0694,0.0662 ± 0.0015,0.4302 ± 0.0291,0 / 225,0 / 225
+Regime A: Underconfident (T_ID < 1),ViT-Small/16 (Transformer),ts,0.613,0.613,—,0.0059,0.0492 ± 0.0064,0.4161 ± 0.0404,45 / 225,40 / 225
+Regime A: Underconfident (T_ID < 1),ViT-Small/16 (Transformer),tg_sac_v2_loco,0.613,0.711,—,0.0055,0.0268 ± 0.0027,0.3903 ± 0.0319,13 / 225,7 / 225
+Regime A: Underconfident (T_ID < 1),ViT-Small/16 (Transformer),tg_sac_v3_loco,0.613,0.744,+0.21 ± 0.08,0.0056,0.0215 ± 0.0026,0.3873 ± 0.0325,22 / 225,17 / 225
+Regime A: Underconfident (T_ID < 1),ViT-Small/16 (Transformer),oracle_ts,0.613,0.736,—,0.0054,0.0185 ± 0.0020,0.3849 ± 0.0320,8 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),ResNet-50 (CNN),raw,1.623,1.000,—,0.0319,0.0796 ± 0.0062,0.8447 ± 0.0357,0 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),ResNet-50 (CNN),ts,1.623,1.623,—,0.0092,0.2049 ± 0.0084,0.9935 ± 0.0177,191 / 225,193 / 225
+Regime B: Logit Contraction (w < 0),ResNet-50 (CNN),tg_sac_v2_loco,1.623,1.094,—,0.0295,0.0982 ± 0.0128,0.8630 ± 0.0398,125 / 225,140 / 225
+Regime B: Logit Contraction (w < 0),ResNet-50 (CNN),tg_sac_v3_loco,1.623,0.991,-0.08 ± 0.01,0.0092,0.1039 ± 0.0173,0.8854 ± 0.0544,132 / 225,141 / 225
+Regime B: Logit Contraction (w < 0),ResNet-50 (CNN),oracle_ts,1.623,0.970,—,0.0090,0.0251 ± 0.0037,0.7973 ± 0.0284,4 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),WideResNet-28-10 (Wide CNN),raw,1.377,1.000,—,0.0244,0.1091 ± 0.0042,0.8299 ± 0.0188,0 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),WideResNet-28-10 (Wide CNN),ts,1.377,1.377,—,0.0090,0.2091 ± 0.0039,0.9598 ± 0.0116,196 / 225,208 / 225
+Regime B: Logit Contraction (w < 0),WideResNet-28-10 (Wide CNN),tg_sac_v2_loco,1.377,1.048,—,0.0231,0.1238 ± 0.0067,0.8468 ± 0.0214,158 / 225,180 / 225
+Regime B: Logit Contraction (w < 0),WideResNet-28-10 (Wide CNN),tg_sac_v3_loco,1.377,0.835,-0.08 ± 0.00,0.0090,0.1098 ± 0.0110,0.8414 ± 0.0362,103 / 225,94 / 225
+Regime B: Logit Contraction (w < 0),WideResNet-28-10 (Wide CNN),oracle_ts,1.377,0.813,—,0.0085,0.0295 ± 0.0013,0.7526 ± 0.0173,10 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),ViT-Small/16 (Transformer),raw,1.839,1.000,—,0.0163,0.0511 ± 0.0011,0.4166 ± 0.0312,0 / 225,0 / 225
+Regime B: Logit Contraction (w < 0),ViT-Small/16 (Transformer),ts,1.839,1.839,—,0.0059,0.2405 ± 0.0081,0.6495 ± 0.0259,214 / 225,214 / 225
+Regime B: Logit Contraction (w < 0),ViT-Small/16 (Transformer),tg_sac_v2_loco,1.839,1.027,—,0.0162,0.0551 ± 0.0035,0.4202 ± 0.0330,103 / 225,130 / 225
+Regime B: Logit Contraction (w < 0),ViT-Small/16 (Transformer),tg_sac_v3_loco,1.839,0.967,-0.13 ± 0.01,0.0125,0.0628 ± 0.0070,0.4375 ± 0.0403,119 / 225,121 / 225
+Regime B: Logit Contraction (w < 0),ViT-Small/16 (Transformer),oracle_ts,1.839,0.944,—,0.0054,0.0185 ± 0.0020,0.3849 ± 0.0320,1 / 225,0 / 225

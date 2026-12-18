@@ -1,0 +1,54 @@
+{
+  "all_passed": true,
+  "n_checks": 8,
+  "checks": [
+    {
+      "check": "per_model_9runs_exact_836_rows",
+      "passed": true,
+      "detail": "all 9 models x 76 subsets x 11 methods = 836 rows verified"
+    },
+    {
+      "check": "multiseed_vs_week3_synthesis_exact_match",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "multiseed_vs_ncal5000_exact_match",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "multiseed_vs_bins_ece15_exact_match",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "multiseed_vs_streaming_batch_exact_match",
+      "passed": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "bidirectional_stress_test_both_signs_verified",
+      "passed": true,
+      "w_pos_range": [
+        0.2148,
+        1.1506
+      ],
+      "w_neg_range": [
+        -0.1291,
+        -0.0802
+      ]
+    },
+    {
+      "check": "cluster15_bhfdr_all_3_arch_sig_vs_ts",
+      "passed": true,
+      "max_q_wilcoxon": 0.000141
+    },
+    {
+      "check": "core_300dpi_figures_present_and_valid",
+      "passed": true,
+      "n_figures_verified": 10,
+      "missing": []
+    }
+  ]
+}
